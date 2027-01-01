@@ -5,7 +5,7 @@
 <title>파티 직업 테스트</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="파티 직업 테스트">
-<meta property="og:description" content="8문제로 알아보는 게임 속 내 직업">
+<meta property="og:description" content="8문제로 알아보는 우리 파티에서 내 역할">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
@@ -39,7 +39,7 @@ main>section{min-height:100vh;min-height:100svh;padding:24px 20px;display:flex;f
 .cloud{position:fixed;z-index:-1;width:112px;height:16px;background:#fff;box-shadow:16px -16px #fff,-24px 16px #fff;opacity:.9}
 .party body{--ground:#ffcb3d}
 .party .land,.party .cloud{display:none}
-#start{justify-content:space-between}
+#start{justify-content:space-between}#team{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(100%,350px);margin:0 auto}#team b{font-size:17px}#team small{font-size:15px}
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;text-align:center}
 .team b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team small{display:block;font-size:13px}
@@ -55,10 +55,10 @@ input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:50px;padding
 <section id="start">
   <div>
     <h1>파티 직업<br>테스트</h1>
-    <p style="margin-top:10px;font-weight:600">8문제로 알아보는 게임 속 내 직업</p>
+    <p style="margin-top:10px;font-weight:600">8문제로 알아보는 우리 파티에서 내 역할</p>
   </div>
   <div class="team" id="team"></div>
-  <form id="join" style="display:grid;gap:14px;text-align:center"><button class="main" type="submit" style="min-height:64px;font-size:22px">테스트 시작</button><p style="font-weight:600">1분이면 끝나요</p></form>
+  <form id="join" style="display:grid;gap:14px;text-align:center"><p id="left" style="font-weight:600;font-size:17px"></p><button class="main" type="submit" style="min-height:64px;font-size:22px">테스트 시작</button></form>
   <div class="row"><button class="plain" id="beep">소리 켜졌는지 확인</button></div>
 </section>
 
@@ -80,8 +80,8 @@ input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:50px;padding
 
 <section id="ok" hidden style="justify-content:center">
   <div class="box" style="text-align:center;padding:26px 18px;gap:18px">
-    <h2>마지막 단계: 친구 승인</h2>
-    <p>옆에 있는 친구에게 폰을 넘겨주세요.<br>친구가 수락하면 결과가 나와요.</p>
+    <h2>파티 승인 대기 중</h2>
+    <p>먼저 들어온 파티원에게 폰을 넘겨주세요.<br>파티원이 수락하면 결과가 나와요.</p>
     <button class="main" id="accept">수락하기</button>
   </div>
 </section>
@@ -173,6 +173,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 {
 /* ───── 여기만 바꾸면 돼요 ───── */
 const HERO={name:'하경',skill:'', /* 이름 아래 한 줄. 비워두면 안 보여요 */title:'하경아,<br>생일 축하해!'};
+/* 첫 화면 자리 3개. 미리 해온 사람: r은 0 탱커, 1 힐러, 2 딜러, 3 도적 */
+const SEATS=3, READY=[{n:'영은',r:1}];
 const LETTERS=[
   ['현영이의 편지',"최고의 친구 하경이에게(^-^)/♥︎♥︎♥︎\n\n하경아!! 생일 축하해애애~~~!!!🫶🫶🎉🎉🎉🎉 오늘은 정말 정말 특별한!!! 하경이의 생일!!!(빰빰빠라빰빰빠💖❣️🧡🫶💚🩵💙💜내가 소중한 사람한테만 보내주는 무지개 하트를 줄께에!!!!) 나는 오늘 같이 만나진 못했지만 정말 하루종일(사실 일주일 전부터) 진심으로 축하하고 이써!!♡ 오늘 하루 재밌게 놀고 맛있는 것도 왕창 먹고 행복하게 보내라아♡♡ 있잖아 하경아...! 나는 우리가 친구가 되어서 너무 재밌고 좋아!🥺😢🩵 항상 너가 있으면 대화도 더 재밌고 게임도 재밌고 더 특별한 장소가 되는 느낌이야!ヽ(^。^)ノ♡♡ 그리고 평소에도 너는 언제나 나에게 소중한 친구야!! 나와 계속계속계속계속계속계속(×99999) 친구해줘!!(ノ´Д｀)ノ💖💖💖 생일 정말 축하해!! 올 한해 하경이의 모든 소원이 다 이뤄지길~!!!＼(^○^)／🫶🫶🫶\n\n-하경의 생일을 진심으로 축하하는 현영이가♥︎♥︎♥︎-"],
   ['영은 언니의 편지',"하경아 생일 축하해!!\n이렇게 준비할 수 있어서 너무 기쁘당\n너랑 있어서 좋은 마음을 표현하고 싶었어😆\n정말정말 생일 축하하구 우리랑 같이 보내줘서 고마워!!!\n생일 준비하면서 얼마나 행복했는지 몰라💓\n앞으로도 나랑 계속 칭구하고 게임도 같이 해줘👀\n선물은 고민해도 마음에 쏙 드는게 없어서 아직 없어,,\n받고싶은 선물있다면 알려조! 방학동안 여기저기서 하경이 선물 찾아다닐 예정🤔ㅋㅌㅋ\n사랑하능 하경이!! 건강 잘 챙기구 올해도 잘 부탁해!!!🥰"],
@@ -229,7 +231,7 @@ const cakeSvg=()=>{const p={...PAL,r:'#e8432f',y:'#ffffff'},R=(x,y,w,h,f)=>`<rec
 
 /* ───── 상태 ───── */
 const $=i=>document.getElementById(i),KEY='party-role-test';
-let S={v:'start',name:'',i:0,a:[],party:[]};
+let S={v:'start',name:'',i:0,a:[],party:[...READY]};
 try{localStorage.removeItem(KEY)}catch{} /* 기록은 저장하지 않아요: 새로고침하면 처음 상태 */
 /* 처음 하는 사람은 무조건 생일 화면. 그다음 사람부터는 평범한 결과 */
 const isHero=()=>!S.done;
@@ -249,8 +251,9 @@ const jingle=()=>{const sr=22050,n=sr*.6|0,d=new DataView(new ArrayBuffer(44+n*2
 /* ───── 화면 ───── */
 const VIEWS=['start','quiz','ok','load','res','hero'];
 function show(v){S.v=v;VIEWS.forEach(x=>$(x).hidden=x!==v);document.documentElement.classList.toggle('party',v==='hero');scrollTo(0,0)}
-function team(el){el.innerHTML=ROLE.map((o,i)=>`<div>${hero(i)}<b>${o.n}</b></div>`).join('')}
-function start(){stop();show('start');team($('team'))}
+function team(el){el.innerHTML=Array.from({length:SEATS},(_,i)=>{const p=S.party[i];return `<div>${p?hero(p.r):hero(0,'#2f6f39')}<b></b><small>${p?(p.r===4?'용사':ROLE[p.r].n):'?'}</small></div>`}).join('');
+ el.querySelectorAll('b').forEach((b,i)=>b.textContent=S.party[i]?.n||'빈자리')}
+function start(){stop();show('start');team($('team'));const k=SEATS-S.party.length;$('left').textContent=k>0?`빈자리가 ${k}개 남았어요`:'파티가 다 모였어요!';$('join').querySelector('button').hidden=k<=0}
 function ask(){show('quiz');const q=qs()[S.i];$('qn').textContent=`${S.i+1} / 8`;$('qbar').style.width=(S.i+1)/8*100+'%';$('q').textContent=q[0];$('back').style.visibility=S.i?'visible':'hidden';
  $('qpic').innerHTML=hero(S.i%4);
  /* 보기 순서를 문제마다 돌려서 티가 안 나게 */
@@ -268,8 +271,8 @@ function analyse(){
  later(()=>{$('lt').textContent='흐음...';$('ls').textContent='결과가 좀 이상한데요'},4200);
  later(()=>{$('load').classList.add('err');$('lt').textContent='저기요??';$('ls').textContent='일치하는 직업이 없습니다'},5770);
  later(()=>{$('lt').textContent='조심해...';$('ls').textContent='숨겨진 직업이 나타났습니다';$('lp').textContent='???'},7250);
- later(()=>{S.done=true;reveal();later(()=>party(2600),17000) /* 레벨 업! */},REVEAL)}
-function result(r){S.party.push({n:S.name,r});S.r=r;drawResult()}
+ later(()=>{S.done=true;S.party.push({n:HERO.name,r:4});reveal();later(()=>party(2600),17000) /* 레벨 업! */},REVEAL)}
+function result(r){S.party.push({n:'새 파티원',r});S.r=r;drawResult()}
 function drawResult(){show('res');const o=ROLE[S.r];$('rpic').innerHTML=hero(S.r);$('rwho').textContent='당신의 직업은';$('rname').textContent=o.n;$('rtext').textContent=o.t;
  $('rstat').innerHTML=o.s.map(s=>`<dt>${s[0]}</dt><dd><div class="stat"><i style="width:${s[1]}%"></i></div></dd>`).join('');
  $('rmate').textContent=o.m===S.r?'잘 맞는 파티원: 누구든 간식 가진 사람':`잘 맞는 파티원: ${ROLE[o.m].n}`;
