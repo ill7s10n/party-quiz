@@ -128,7 +128,7 @@ input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:50px;padding
 #hero{padding-top:92px;text-align:center;gap:20px;padding-bottom:48px}
 .flags{position:absolute;inset:0 0 auto}
 .flags svg{width:100%;height:auto}
-#cake{background:none;box-shadow:none;width:100%;padding:0;margin:0}
+#cake{background:none;box-shadow:none;width:100%;padding:0;margin:-4px 0 0}
 #cake svg{width:min(100%,360px);height:auto;margin:auto}
 #cake .fl{transform-origin:center;transform-box:fill-box;animation:fl .5s steps(2) infinite}
 @keyframes fl{50%{transform:scale(.8,1.15)}}
@@ -226,7 +226,7 @@ const hero=(i,shade)=>{if(i===4&&!shade)return BIG;const l=LOOK[i],p={...PAL,R:'
 const TWO=['kkkkk','kwwwk','kkkwk','kwwwk','kwkkk','kwwwk','kkkkk'];
 const FLAME=['.r.','ryr','yyy','.y.'];
 const cakeSvg=()=>{const p={...PAL,r:'#e8432f',y:'#ffffff'},R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,b=k=>R(k,17,3,2,'#e8432f')+R(k+1,16,1,1,'#4b9f47');
- return `<svg viewBox="3 0 61 40" aria-hidden="true">${R(4,37,36,2,'#22304a')}${R(5,37,34,1,'#fff')}
+ return `<svg viewBox="3 5.4 61 34.6" aria-hidden="true">${R(4,37,36,2,'#22304a')}${R(5,37,34,1,'#fff')}
  ${R(6,26,32,11,'#22304a')}${R(7,27,30,10,'#ff9fae')}${R(7,33,30,2,'#fff3dc')}${R(7,27,30,2,'#fff')}${[8,13,19,25,31].map((x,i)=>R(x,29,3,1+i%2,'#fff')).join('')}
  ${R(10,18,24,9,'#22304a')}${R(11,19,22,8,'#fff3dc')}${R(11,23,22,1,'#ff9fae')}${R(11,19,22,1,'#fff')}${[12,17,23,28].map((x,i)=>R(x,20,3,1+(i+1)%2,'#fff')).join('')}
  ${b(11)}${b(20.5)}${b(30)}
