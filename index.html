@@ -121,6 +121,28 @@ input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:50px;padding
 @keyframes fl{50%{transform:scale(.8,1.15)}}
 #cake .out{display:none}
 #hero .box{text-align:left}
+/* 노래에 맞춰 움직이기: 한 박자 = .577초 */
+.rays{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.rays::before{content:"";position:absolute;left:50%;top:42%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(#ffd866 0 10deg,transparent 10deg 20deg);opacity:0;transition:opacity .4s}
+.sing .rays::before{opacity:1;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#htitle span{display:inline-block;white-space:pre}
+.sing #htitle span{animation:hop 1.154s steps(6) infinite;animation-delay:calc(var(--i)*-.096s)}
+@keyframes hop{0%,40%,100%{transform:none}20%{transform:translateY(-9px)}}
+#cake svg{overflow:visible}
+#cake .sq,#cake .jump{transform-box:fill-box;transform-origin:50% 100%}
+#cake .jump{animation:idle 1.8s steps(2) infinite}
+.sing #cake .sq{animation:sq .577s steps(4) infinite}
+.sing #cake .jump{animation:jump 1.154s steps(8) infinite}
+@keyframes idle{50%{transform:translateY(-.5px)}}
+@keyframes sq{0%,100%{transform:scale(1.02,.97)}50%{transform:scale(.99,1.03)}}
+@keyframes jump{0%,50%,100%{transform:none}25%{transform:translateY(-3.4px) rotate(-5deg)}75%{transform:translateY(-3.4px) rotate(5deg)}}
+.sing #flags g{animation:sway 1.154s steps(2) infinite}.sing #flags g:nth-of-type(even){animation-delay:-.577s}
+@keyframes sway{50%{transform:translate(.9px,.5px)}}
+#crew{margin-top:auto;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,330px);margin-inline:auto;gap:16px}
+#crew svg{transform-origin:50% 100%}
+.sing #crew svg{animation:dance 1.154s steps(8) infinite}.sing #crew div:nth-child(2) svg{animation-delay:-.577s}
+@keyframes dance{0%,50%,100%{transform:none}25%{transform:translateY(-13px) rotate(-7deg)}75%{transform:translateY(-13px) rotate(7deg)}}
 /* 편지봉투 */
 .env{position:relative;isolation:isolate;text-align:left}
 .env .pw{position:relative;z-index:1;margin:0 5%;visibility:hidden}
@@ -145,6 +167,7 @@ input{font:600 18px "IBM Plex Sans KR",sans-serif;width:100%;height:50px;padding
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 </style>
 <section id="hero" hidden>
+  <div class="rays"></div>
   <div class="flags" id="flags"></div>
   <p class="px" style="font-size:18px">히든 직업: LV.22 용사</p>
   <h1 id="htitle" tabindex="-1"></h1>
@@ -152,6 +175,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <button id="cake" aria-label="촛불 끄기"></button>
   <p id="hint" style="font-weight:600">진짜 촛불을 먼저 후 불고,<br>화면 속 촛불도 눌러서 꺼 주세요</p>
   <button class="main" id="reward" hidden>퀘스트 완료! 보상 받기</button>
+  <div class="team" id="crew"></div>
   <div id="gift" hidden style="display:grid;gap:18px">
     <div id="letters" style="display:grid;gap:18px"></div>
     <div class="row"><button id="again">노래 다시 듣기</button><button class="plain" id="home">처음 화면으로</button></div>
@@ -166,7 +190,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 /* ───── 여기만 바꾸면 돼요 ───── */
 const HERO={name:'하경',skill:'', /* 이름 아래 한 줄. 비워두면 안 보여요 */title:'하경아,<br>생일 축하해!'};
 /* 첫 화면 자리 3개. 미리 해온 사람: r은 0 탱커, 1 힐러, 2 딜러, 3 도적 */
-const SEATS=3, READY=[{n:'영은',r:1}], FRIEND='하영';
+const SEATS=3, READY=[{n:'영은',r:1}], FRIEND='하영', SINGERS=['영은','하영','현영']; /* 노래 부른 셋 */
 const LETTERS=[
   ['현영이의 편지',"최고의 친구 하경이에게(^-^)/♥︎♥︎♥︎\n\n하경아!! 생일 축하해애애~~~!!!🫶🫶🎉🎉🎉🎉 오늘은 정말 정말 특별한!!! 하경이의 생일!!!(빰빰빠라빰빰빠💖❣️🧡🫶💚🩵💙💜내가 소중한 사람한테만 보내주는 무지개 하트를 줄께에!!!!) 나는 오늘 같이 만나진 못했지만 정말 하루종일(사실 일주일 전부터) 진심으로 축하하고 이써!!♡ 오늘 하루 재밌게 놀고 맛있는 것도 왕창 먹고 행복하게 보내라아♡♡ 있잖아 하경아...! 나는 우리가 친구가 되어서 너무 재밌고 좋아!🥺😢🩵 항상 너가 있으면 대화도 더 재밌고 게임도 재밌고 더 특별한 장소가 되는 느낌이야!ヽ(^。^)ノ♡♡ 그리고 평소에도 너는 언제나 나에게 소중한 친구야!! 나와 계속계속계속계속계속계속(×99999) 친구해줘!!(ノ´Д｀)ノ💖💖💖 생일 정말 축하해!! 올 한해 하경이의 모든 소원이 다 이뤄지길~!!!＼(^○^)／🫶🫶🫶\n\n-하경의 생일을 진심으로 축하하는 현영이가♥︎♥︎♥︎-"],
   ['영은 언니의 편지',"하경아 생일 축하해!!\n이렇게 준비할 수 있어서 너무 기쁘당\n너랑 있어서 좋은 마음을 표현하고 싶었어😆\n정말정말 생일 축하하구 우리랑 같이 보내줘서 고마워!!!\n생일 준비하면서 얼마나 행복했는지 몰라💓\n앞으로도 나랑 계속 칭구하고 게임도 같이 해줘👀\n선물은 고민해도 마음에 쏙 드는게 없어서 아직 없어,,\n받고싶은 선물있다면 알려조! 방학동안 여기저기서 하경이 선물 찾아다닐 예정🤔ㅋㅌㅋ\n사랑하능 하경이!! 건강 잘 챙기구 올해도 잘 부탁해!!!🥰"],
@@ -214,12 +238,12 @@ const hero=(i,shade)=>{if(i===4&&!shade)return BIG;const l=LOOK[i],p={...PAL,R:'
 const TWO=['kkkkk','kwwwk','kkkwk','kwwwk','kwkkk','kwwwk','kkkkk'];
 const FLAME=['.r.','ryr','yyy','.y.'];
 const cakeSvg=()=>{const p={...PAL,r:'#e8432f',y:'#ffffff'},R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,b=k=>R(k,17,3,2,'#e8432f')+R(k+1,16,1,1,'#4b9f47');
- return `<svg viewBox="3 5.4 61 34.6" aria-hidden="true">${R(4,37,36,2,'#22304a')}${R(5,37,34,1,'#fff')}
+ return `<svg viewBox="3 5.4 61 34.6" aria-hidden="true"><g class="sq">${R(4,37,36,2,'#22304a')}${R(5,37,34,1,'#fff')}
  ${R(6,26,32,11,'#22304a')}${R(7,27,30,10,'#ff9fae')}${R(7,33,30,2,'#fff3dc')}${R(7,27,30,2,'#fff')}${[8,13,19,25,31].map((x,i)=>R(x,29,3,1+i%2,'#fff')).join('')}
  ${R(10,18,24,9,'#22304a')}${R(11,19,22,8,'#fff3dc')}${R(11,23,22,1,'#ff9fae')}${R(11,19,22,1,'#fff')}${[12,17,23,28].map((x,i)=>R(x,20,3,1+(i+1)%2,'#fff')).join('')}
  ${b(11)}${b(20.5)}${b(30)}
  ${rects(TWO,15,11,{k:'#22304a',w:'#ffffff'})}${rects(TWO,24,11,{k:'#22304a',w:'#ffffff'})}
- <g class="fl">${rects(FLAME,16,6,p)}</g><g class="fl">${rects(FLAME,25,6,p)}</g><svg x="38" y="12.5" width="25.5" height="26.5">${BIG}</svg></svg>`};
+ <g class="fl">${rects(FLAME,16,6,p)}</g><g class="fl">${rects(FLAME,25,6,p)}</g></g><g class="jump"><svg x="38" y="12.5" width="25.5" height="26.5">${BIG}</svg></g></svg>`};
 
 /* ───── 상태 ───── */
 const $=i=>document.getElementById(i),KEY='party-role-v3';
@@ -263,14 +287,19 @@ function analyse(){
  later(()=>{$('lt').textContent='흐음...';$('ls').textContent='결과가 좀 이상한데요'},4200);
  later(()=>{$('load').classList.add('err');$('lt').textContent='저기요??';$('ls').textContent='일치하는 직업이 없습니다'},5770);
  later(()=>{$('lt').textContent='조심해...';$('ls').textContent='숨겨진 직업이 나타났습니다';$('lp').textContent='???'},7250);
- later(()=>{S.party.push({n:HERO.name,r:4});save();reveal();later(()=>party(2600),17000) /* 레벨 업! */},REVEAL)}
+ later(()=>{S.party.push({n:HERO.name,r:4});save();reveal();dance(true);later(()=>dance(false),42500);later(()=>party(2600),17000) /* 레벨 업! */},REVEAL)}
 function result(r){S.party.push({n:FRIEND,r});save();S.r=r;drawResult()}
 function drawResult(){show('res');const o=ROLE[S.r];$('rpic').innerHTML=hero(S.r);$('rwho').textContent='당신의 직업은';$('rname').textContent=o.n;$('rtext').textContent=o.t;
  $('rstat').innerHTML=o.s.map(s=>`<dt>${s[0]}</dt><dd><div class="stat"><i style="width:${s[1]}%"></i></div></dd>`).join('');
  $('rmate').textContent=o.m===S.r?'잘 맞는 파티원: 누구든 간식 가진 사람':`잘 맞는 파티원: ${ROLE[o.m].n}`;
  $('next').textContent='다음 파티원 차례'}
 function reveal(){show('hero');$('htitle').innerHTML=HERO.title;$('hjob').textContent=HERO.skill;$('hjob').hidden=!HERO.skill;$('cake').innerHTML=cakeSvg();$('reward').hidden=true;$('gift').hidden=true;$('gift').style.display='none';
- $('hint').hidden=false;party(9000)}
+ $('hint').hidden=false;
+ const used=[S.party[0]?.r??1,S.party[1]?.r??2];used.push([0,2,3,1].find(x=>!used.includes(x)));
+ $('crew').innerHTML=SINGERS.map((n,i)=>`<div>${hero(used[i])}<b>${n}</b></div>`).join('');$('crew').hidden=false;
+ $('htitle').setAttribute('aria-label',$('htitle').textContent);let k=0;
+ $('htitle').innerHTML=HERO.title.split('<br>').map(t=>[...t].map(c=>`<span aria-hidden="true" style="--i:${k++}">${c}</span>`).join('')).join('<br>');
+ party(9000)}
 /* 편지봉투: 뚜껑이 열리고 편지지가 위로 올라와요 */
 const ECOL=[['#ff9fae','#f27f92','#d95f75'],['#a9def6','#7cc5ea','#559fca'],['#fff3dc','#f6dfb4','#dcbd84']];
 const SEAL=['.rrr...rrr.','rrrrr.rrrrr','rwwrrrrrrrr','rwrrrrrrrrr','rrrrrrrrrrr','.rrrrrrrrr.','..rrrrrrr..','...rrrrr...','....rrr....','.....r.....'];
@@ -298,7 +327,7 @@ $('letters').querySelectorAll('.env').forEach((d,i)=>{const t=LETTERS[i],b=d.que
 /* 가랜드: 두 번 늘어지는 줄에 깃발 */
 {const G=130,dip=x=>1+Math.round(7*4*((x%65)/65)*(1-(x%65)/65)),col=['#e8432f','#fffefa','#4478c4','#ff8fa0'];let o='';
  for(let x=0;x<G;x++)o+=`<rect x="${x}" y="${dip(x)}" width="1.02" height="1" fill="#22304a"/>`;
- [5,16,27,38,49,60].flatMap((c,i)=>[[c,i],[c+65,i+6]]).forEach(([c,i])=>{for(let k=0;k<4;k++)o+=`<rect x="${c-4+k}" y="${dip(c)+1+k*2}" width="${8-2*k}" height="2.02" fill="${col[i%4]}"/>`});
+ [5,16,27,38,49,60].flatMap((c,i)=>[[c,i],[c+65,i+6]]).forEach(([c,i])=>{o+='<g>';for(let k=0;k<4;k++)o+=`<rect x="${c-4+k}" y="${dip(c)+1+k*2}" width="${8-2*k}" height="2.02" fill="${col[i%4]}"/>`;o+='</g>'});
  $('flags').innerHTML=`<svg viewBox="0 0 ${G} 20" aria-hidden="true">${o}</svg>`}
 
 /* ───── 폭죽 ───── */
@@ -306,14 +335,22 @@ const cv=$('fx'),cx=cv.getContext('2d');let bits=[];
 const COL=['#e8432f','#fffefa','#4478c4','#4b9f47','#ff8fa0'];
 function size(){cv.width=innerWidth;cv.height=innerHeight}
 function pop(x,y,n,up){for(let i=0;i<n;i++){const a=up?-Math.PI/2+(Math.random()-.5)*1.3:Math.random()*6.283,v=up?11+Math.random()*13:3+Math.random()*7;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:COL[Math.random()*5|0],s:4+Math.random()*5|0,l:up?190:80,g:up?.3:.12})}}
+const NOTE=[['..k..','..kk.','..k.k','..k..','kkk..','kkk..'],['.kkkkk','.k...k','.k...k','.k...k','kk..kk','kk..kk'],['.k.k.','kkkkk','kkkkk','.kkk.','..k..']];
+function sing(){ /* 부르는 사람 머리 위로 음표와 하트 */
+ const who=$('crew').children,el=who[Math.random()*who.length|0]||$('cake'),q=($('crew').hidden?$('cake'):el).getBoundingClientRect();
+ bits.push({x:q.left+q.width*(.2+Math.random()*.5),y:q.top+6,vx:(Math.random()-.5)*1.4,vy:-1.9-Math.random(),g:0,l:120,s:3,c:['#22304a','#e8432f','#4478c4','#fffefa'][Math.random()*4|0],n:NOTE[Math.random()*3|0]});go()}
 function tick(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.l-->0&&b.y<cv.height+20);
- for(const b of bits){b.vy+=b.g;b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;cx.fillStyle=b.c;cx.fillRect(b.x|0,b.y|0,b.s,b.l%16<8?b.s:b.s/2)}
+ for(const b of bits){if(b.n){b.x+=b.vx+Math.sin(b.l/9)*.8;b.y+=b.vy;cx.fillStyle=b.c;b.n.forEach((w,y)=>{for(let x=0;x<w.length;x++)if(w[x]==='k')cx.fillRect((b.x|0)+x*b.s,(b.y|0)+y*b.s,b.s,b.s)});continue}b.vy+=b.g;b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;cx.fillStyle=b.c;cx.fillRect(b.x|0,b.y|0,b.s,b.l%16<8?b.s:b.s/2)}
  anim=bits.length?requestAnimationFrame(tick):0}
 const go=()=>{if(!anim)anim=requestAnimationFrame(tick)};
 function party(ms){if(still)return;size();const W=innerWidth,H=innerHeight;
  pop(0,H,70,1);pop(W,H,70,1);go();
  for(let t=900;t<ms;t+=800)later(()=>{t%1600<800?(pop(0,H,28,1),pop(W,H,28,1)):pop(W*(.2+Math.random()*.6),H*(.15+Math.random()*.25),46);go()},t)}
-function stop(){timers.forEach(clearTimeout);timers=[];song.pause();bits=[]}
+let beat=0;
+function dance(on){clearInterval(beat);$('hero').classList.toggle('sing',on);if(!on||still)return;size();
+ beat=setInterval(()=>{if(S.v!=='hero'||document.hidden)return;sing();if($('gift').hidden&&Math.random()<.22)pop(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.3),26)},577)}
+song.addEventListener('ended',()=>dance(false));song.addEventListener('pause',()=>dance(false));
+function stop(){dance(false);timers.forEach(clearTimeout);timers=[];song.pause();bits=[]}
 addEventListener('resize',size);
 
 /* ───── 누르기 ───── */
@@ -330,12 +367,12 @@ $('ans').addEventListener('click',e=>{if(e.target.closest('button')&&(S.i<7||!is
 const snd=new Audio(jingle());$('beep').onclick=()=>{snd.currentTime=0;snd.play().catch(()=>{})};
 $('cake').onclick=()=>{const f=$('cake').querySelector('.fl:not(.out)');if(!f)return;f.classList.add('out');
  if(!$('cake').querySelector('.fl:not(.out)')){$('hint').hidden=true;$('reward').hidden=false;party(1500)}};
-$('reward').onclick=()=>{$('reward').hidden=true;$('gift').hidden=false;$('gift').style.display='grid';$('gift').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});party(1500)};
-$('again').onclick=()=>{song.currentTime=REVEAL/1000;song.play().catch(()=>{});party(6000)};
+$('reward').onclick=()=>{$('reward').hidden=true;$('crew').hidden=true;$('gift').hidden=false;$('gift').style.display='grid';$('gift').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});party(1500)};
+$('again').onclick=()=>{song.currentTime=REVEAL/1000;song.play().then(()=>dance(true)).catch(()=>{});party(6000)};
 
 /* ───── 하경이가 나중에 다시 보는 링크: 주소 끝에 #hakyung ───── */
 const keep=()=>location.hash==='#hakyung';
-function memory(){stop();reveal();$('hint').hidden=true;$('cake').querySelectorAll('.fl').forEach(f=>f.classList.remove('out'));$('gift').hidden=false;$('gift').style.display='grid';
+function memory(){stop();reveal();$('hint').hidden=true;$('crew').hidden=true;$('cake').querySelectorAll('.fl').forEach(f=>f.classList.remove('out'));$('gift').hidden=false;$('gift').style.display='grid';
  $('again').textContent='노래 듣기';$('home').hidden=true}
 addEventListener('hashchange',()=>keep()?memory():location.reload());
 
