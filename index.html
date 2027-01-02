@@ -384,7 +384,10 @@ $('ans').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.a[S.i]=+b
 $('back').onclick=()=>{S.i--;ask()};
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 $('reset').onclick=()=>{S.party=[...READY];save();start()};
-$('next').onclick=start;$('home').onclick=start;
+$('next').onclick=start;$('home').onclick=()=>{
+  /* QR 화면에서 누르면: 영은, 하영은 끝난 상태로 하경이 차례부터 (기록은 저장 안 함) */
+  if(keep()){history.replaceState(null,'',location.pathname);S.party=[...READY,{n:FRIEND,r:2}];$('home').textContent='처음 화면으로';$('home').className='plain';$('again').textContent='노래 다시 듣기'}
+  start()};
 /* 누를 때마다 뿅 소리: 문제가 넘어갈수록 음이 올라가요. 8번 답은 바로 노래로 이어져서 따로 안 내요 */
 const TAP=[523,587,659,698,784,880,988].map(h=>new Audio(jingle([h,h*1.5],.13,9000))),OKAY=new Audio(jingle([440,660,880],.2,9000));
 const tap=a=>{a.currentTime=0;a.play().catch(()=>{})};
@@ -399,7 +402,7 @@ $('again').onclick=()=>{song.currentTime=REVEAL/1000;song.play().then(()=>dance(
 /* ───── 하경이가 나중에 다시 보는 링크: 주소 끝에 #hakyung ───── */
 const keep=()=>location.hash==='#hakyung';
 function memory(){stop();reveal();$('hint').hidden=true;$('crew').hidden=true;$('cake').querySelectorAll('.fl').forEach(f=>f.classList.remove('out'));$('gift').hidden=false;$('gift').style.display='grid';
- $('again').textContent='노래 듣기';$('home').hidden=true}
+ $('again').textContent='노래 듣기';$('home').textContent='테스트 해보기';$('home').className=''}
 addEventListener('hashchange',()=>keep()?memory():location.reload());
 
 /* ───── 시작 ───── */
