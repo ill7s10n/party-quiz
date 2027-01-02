@@ -238,11 +238,25 @@ const hero=(i,shade)=>{if(i===4&&!shade)return BIG;const l=LOOK[i],p={...PAL,R:'
 const TWO=['kkkkk','kwwwk','kkkwk','kwwwk','kwkkk','kwwwk','kkkkk'];
 const FLAME=['.r.','ryr','yyy','.y.'];
 const cakeSvg=()=>{const p={...PAL,r:'#e8432f',y:'#ffffff'},R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,b=k=>R(k,17,3,2,'#e8432f')+R(k+1,16,1,1,'#4b9f47');
- return `<svg viewBox="3 5.4 61 34.6" aria-hidden="true"><g class="sq">${R(4,37,36,2,'#22304a')}${R(5,37,34,1,'#fff')}
- ${R(6,26,32,11,'#22304a')}${R(7,27,30,10,'#ff9fae')}${R(7,33,30,2,'#fff3dc')}${R(7,27,30,2,'#fff')}${[8,13,19,25,31].map((x,i)=>R(x,29,3,1+i%2,'#fff')).join('')}
- ${R(10,18,24,9,'#22304a')}${R(11,19,22,8,'#fff3dc')}${R(11,23,22,1,'#ff9fae')}${R(11,19,22,1,'#fff')}${[12,17,23,28].map((x,i)=>R(x,20,3,1+(i+1)%2,'#fff')).join('')}
- ${b(11)}${b(20.5)}${b(30)}
- ${rects(TWO,15,11,{k:'#22304a',w:'#ffffff'})}${rects(TWO,24,11,{k:'#22304a',w:'#ffffff'})}
+ /* 진짜 케이크와 같은 그림: 하늘, 언덕, 가랜드 */
+ const half=(rows,x,y,pal)=>rows.map((r,j)=>[...r].map((c,i)=>c==='.'?'':R(x+i/2,y+j/2,.52,.52,pal[c])).join('')).join(''),h2=v=>Math.round(v*2)/2;
+ const T=x=>1-((x-22)/15)**2,K='#22304a';let art=R(7,19,30,18,'#8fd2f2');
+ for(let x=7;x<37;x++){const y=31-h2(1.6*T(x+.5));art+=R(x,y,1.02,37-y,'#63b956')+R(x,34.5+h2(1*T(x+.5)),1.02,2.5-h2(1*T(x+.5)),'#4b9f47')}
+ art+=R(8.5,27,4.5,1.5,'#fff')+R(9.5,26,2.5,1,'#fff')+R(31,26.5,4.5,1.5,'#fff')+R(32.5,25.5,2,1,'#fff');
+ art+=[[14,25.5,'#ffcb3d'],[18.8,26,'#4478c4'],[19,28.5,'#ffcb3d'],[25,26,'#ffcb3d'],[30,25.6,'#fffefa'],[25.2,28.3,'#4478c4'],[13.4,29,'#e8432f'],[30.2,28.8,'#e8432f']].map(q=>R(q[0],q[1],.5,1,q[2])).join('');
+ const HEART=['.r.r.','rrrrr','rrrrr','.rrr.','..r..'];
+ art+=half(HEART,20.75,26.3,{r:'#e8432f'})+half(HEART,15,27,{r:'#ff8fa0'})+half(HEART,27,27,{r:'#ff8fa0'});
+ const GIFT=['..kk.kk..','.kykkkyk.','kkkkkkkkk','kcc.y.cck'.replace(/\./g,'y'),'kkkkkkkkk','kccyyycck','kccyyycck','kkkkkkkkk'],FLW=['.p.','pyp','.p.','.g.'];
+ art+=half(GIFT,11,30.8,{k:K,y:'#ffcb3d',c:'#4478c4'})+half(GIFT,28.5,30.8,{k:K,y:'#ffcb3d',c:'#e8432f'});
+ art+=[[8.5,31.5,'#ff8fa0'],[18,32,'#fff'],[24.5,32.2,'#ff8fa0'],[34.2,31.5,'#fff'],[21.3,31,'#fff']].map(q=>half(FLW,q[0],q[1],{p:q[2],y:'#ffcb3d',g:'#2f7a35'})).join('');
+ for(let x=7;x<37;x+=.5)art+=R(x,21.5+h2(1.5*T(x+.25)),.52,.5,K);
+ [8,11,14,17,20,23,26,29,32,35].forEach((x,i)=>{const y=22+h2(1.5*T(x+.75)),c=['#e8432f','#fffefa','#4478c4','#ffcb3d'][i%4];art+=R(x-.5,y,2.5,.5,c)+R(x,y+.5,1.5,.5,c)+R(x+.5,y+1,.5,.5,c)});
+ /* 둥근 윗면 + 생크림 */
+ let top=[[12,15,20],[9,15.5,26],[7.5,16,29],[6.5,16.5,31],[6,17,32]].map(q=>R(q[0],q[1],q[2],3,K)).join('')+[[12.5,15.5,19],[9.5,16,25],[8,16.5,28],[7,17,30]].map(q=>R(q[0],q[1],q[2],3,'#d9f2fc')).join('');
+ [7,10,13,16,19,22,25,28,31,34].forEach((x,i)=>{const y=18+h2(1.5*T(x+1.5)),d=i%2?1:.5;top+=R(x,y,3,1.5,'#fff')+R(x+.5,y+1.5,2,d,'#fff')+R(x+.5,y-.5,2,.5,'#fff')+R(x+2.5,y+.5,.5,1,'#cfe3ee')});
+ for(let x=7;x<37;x+=2.5)top+=R(x,35.5,2.5,1.5,'#fff')+R(x+.5,35,1.5,.5,'#fff')+R(x+2,36,.5,1,'#cfe3ee');
+ return `<svg viewBox="3 5.4 61 34.6" aria-hidden="true"><g class="sq">${R(4,37,36,2,K)}${R(5,37,34,1,'#fff')}${R(6,17.5,32,19.5,K)}${art}${top}
+ ${rects(TWO,15,10.5,{k:'#22304a',w:'#ffffff'})}${rects(TWO,24,10.5,{k:'#22304a',w:'#ffffff'})}
  <g class="fl">${rects(FLAME,16,6,p)}</g><g class="fl">${rects(FLAME,25,6,p)}</g></g><g class="jump"><svg x="38" y="12.5" width="25.5" height="26.5">${BIG}</svg></g></svg>`};
 
 /* ───── 상태 ───── */
